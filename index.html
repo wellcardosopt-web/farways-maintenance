@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>FARWAYS — Manutenção Temporária / Temporary Maintenance</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+      color: #f9fafb;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      background: #1f2937;
+      border: 1px solid rgba(255, 145, 77, 0.25);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffde59, #ff914d);
+      color: #111827;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .langs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .langs button {
+      background: #374151;
+      color: #e5e7eb;
+      border: 1px solid #4b5563;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .langs button.active {
+      background: #ff914d;
+      color: #111827;
+      border-color: #ff914d;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    p.desc {
+      color: #d1d5db;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 26px;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn-whatsapp { background: #16a34a; color: #ffffff; }
+    .btn-phone { background: #374151; color: #ffffff; border: 1px solid #4b5563; }
+    .legal-call {
+      display: block;
+      font-size: 11px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+    .email-link {
+      color: #ff914d;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #374151;
+      font-size: 12px;
+      color: #9ca3af;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">FARWAYS VIAGENS</div>
+
+    <div class="langs">
+      <button onclick="setLang('pt')" id="btn-pt">PT</button>
+      <button onclick="setLang('en')" id="btn-en">EN</button>
+      <button onclick="setLang('es')" id="btn-es">ES</button>
+      <button onclick="setLang('fr')" id="btn-fr">FR</button>
+      <button onclick="setLang('de')" id="btn-de">DE</button>
+    </div>
+
+    <h1 id="title">Website em Manutenção Temporária</h1>
+    <p class="desc" id="desc">
+      Estamos a realizar uma breve atualização para melhorar a sua experiência de reserva. Voltamos dentro de instantes. Para reservas urgentes ou assistência 24/7, contacte-nos diretamente:
+    </p>
+
+    <div class="actions">
+      <a class="btn btn-whatsapp" href="https://wa.me/351937545000" target="_blank" rel="noopener noreferrer" id="wa-btn">
+        WhatsApp 24/7 — +351 93 754 5000
+      </a>
+      <div>
+        <a class="btn btn-phone" href="tel:+351937545000" style="width: 100%;">
+          📞 +351 93 754 5000
+        </a>
+        <span class="legal-call" id="call-note">(custo de uma chamada para a rede móvel nacional)</span>
+      </div>
+    </div>
+
+    <a class="email-link" href="mailto:geral@farways.pt">geral@farways.pt</a>
+
+    <div class="footer">
+      ALVES &amp; FRADE, Lda. • NIPC PT505413850<br />
+      RNAVT n.º 8586 • Licença IMT n.º 8400
+    </div>
+  </div>
+
+  <script>
+    const copy = {
+      pt: {
+        title: "Website em Manutenção Temporária",
+        desc: "Estamos a realizar uma breve atualização para melhorar a sua experiência de reserva. Voltamos dentro de instantes. Para reservas urgentes ou assistência 24/7, contacte-nos diretamente:",
+        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        call: "(custo de uma chamada para a rede móvel nacional)"
+      },
+      en: {
+        title: "Temporary Website Maintenance",
+        desc: "We are performing a brief update to improve your booking experience. We will be back shortly. For urgent bookings or 24/7 assistance, please contact us directly:",
+        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        call: "(cost of a call to the Portuguese national mobile network)"
+      },
+      es: {
+        title: "Sitio Web en Mantenimiento Temporal",
+        desc: "Estamos realizando una breve actualización para mejorar su experiencia de reserva. Volveremos en unos instantes. Para reservas urgentes o asistencia 24/7, contáctenos directamente:",
+        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        call: "(coste de una llamada a la red móvil nacional portuguesa)"
+      },
+      fr: {
+        title: "Maintenance Temporaire du Site",
+        desc: "Nous effectuons une brève mise à jour pour améliorer votre expérience de réservation. Nous serons de retour très bientôt. Pour toute réservation urgente ou assistance 24h/24, contactez-nous directement :",
+        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        call: "(coût d'un appel vers le réseau mobile national portugais)"
+      },
+      de: {
+        title: "Vorübergehende Wartungsarbeiten",
+        desc: "Wir führen ein kurzes Update durch, um Ihr Buchungserlebnis zu verbessern. Wir sind in Kürze wieder für Sie da. Für dringende Buchungen oder 24/7-Hilfe kontaktieren Sie uns bitte direkt:",
+        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        call: "(Kosten eines Anrufs in das portugiesische Mobilfunknetz)"
+      }
+    };
+
+    function setLang(lang) {
+      const t = copy[lang] || copy.en;
+      document.getElementById("title").textContent = t.title;
+      document.getElementById("desc").textContent = t.desc;
+      document.getElementById("wa-btn").textContent = t.wa;
+      document.getElementById("call-note").textContent = t.call;
+      document.querySelectorAll(".langs button").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById("btn-" + lang);
+      if (btn) btn.classList.add("active");
+    }
+
+    const browserLang = (navigator.language || "en").slice(0, 2).toLowerCase();
+    setLang(copy[browserLang] ? browserLang : "en");
+  </script>
+</body>
+</html>
