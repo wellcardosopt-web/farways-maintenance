@@ -4,125 +4,257 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>FARWAYS — Manutenção Temporária / Temporary Maintenance</title>
+  <title>FARWAYS VIAGENS — Manutenção Temporária / Temporary Maintenance</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg-dark: #0f172a;
+      --card-bg: #1e293b;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --accent-orange: #ff914d;
+      --accent-yellow: #ffde59;
+      --whatsapp-green: #16a34a;
+      --whatsapp-hover: #15803d;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-      color: #f9fafb;
-      min-height: 100vh;
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 75%);
+      color: var(--text-main);
+      min-height: 100dvh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: clamp(16px, 4vw, 32px);
     }
+
     .card {
-      background: #1f2937;
-      border: 1px solid rgba(255, 145, 77, 0.25);
-      border-radius: 18px;
-      max-width: 560px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-subtle);
+      border-top: 4px solid var(--accent-orange);
+      border-radius: 22px;
+      max-width: 600px;
       width: 100%;
-      padding: 36px 28px;
+      padding: clamp(24px, 5vw, 42px) clamp(20px, 5vw, 36px);
       text-align: center;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
     }
-    .brand {
-      display: inline-block;
-      background: linear-gradient(90deg, #ffde59, #ff914d);
-      color: #111827;
-      font-weight: 800;
-      font-size: 20px;
-      letter-spacing: 1.5px;
-      padding: 8px 20px;
+
+    .logo-wrapper {
+      width: clamp(96px, 22vw, 124px);
+      height: clamp(96px, 22vw, 124px);
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(255, 145, 77, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .logo-wrapper svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 145, 77, 0.14);
+      border: 1px solid rgba(255, 145, 77, 0.35);
+      color: #fdba74;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      padding: 6px 14px;
       border-radius: 999px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-orange);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+
     .langs {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 22px;
     }
+
     .langs button {
-      background: #374151;
-      color: #e5e7eb;
-      border: 1px solid #4b5563;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
       border-radius: 8px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: all 0.2s ease;
     }
+
+    .langs button:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
     .langs button.active {
-      background: #ff914d;
-      color: #111827;
-      border-color: #ff914d;
+      background: linear-gradient(90deg, var(--accent-yellow), var(--accent-orange));
+      color: #0f172a;
+      border-color: transparent;
     }
+
     h1 {
-      font-size: 24px;
+      font-size: clamp(21px, 4.5vw, 28px);
+      font-weight: 800;
+      line-height: 1.25;
       margin-bottom: 12px;
       color: #ffffff;
     }
+
     p.desc {
-      color: #d1d5db;
-      font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 26px;
+      color: var(--text-muted);
+      font-size: clamp(14px, 3vw, 16px);
+      line-height: 1.65;
+      margin-bottom: 28px;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
     }
+
     .actions {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
+
+    @media (max-width: 520px) {
+      .actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .btn {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 13px 18px;
-      border-radius: 10px;
+      gap: 9px;
+      padding: 14px 16px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 15px;
       text-decoration: none;
-      transition: opacity 0.2s;
+      transition: transform 0.15s ease, background 0.2s ease;
+      min-height: 50px;
     }
-    .btn:hover { opacity: 0.92; }
-    .btn-whatsapp { background: #16a34a; color: #ffffff; }
-    .btn-phone { background: #374151; color: #ffffff; border: 1px solid #4b5563; }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp-green);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-hover);
+    }
+
+    .btn-phone {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn-phone:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
     .legal-call {
       display: block;
       font-size: 11px;
-      color: #9ca3af;
-      margin-top: 4px;
+      color: var(--text-dim);
+      margin-bottom: 18px;
     }
+
     .email-link {
-      color: #ff914d;
+      display: inline-block;
+      color: var(--accent-orange);
       text-decoration: none;
       font-size: 14px;
       font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(255, 145, 77, 0.08);
     }
+
+    .email-link:hover {
+      text-decoration: underline;
+    }
+
     .footer {
-      margin-top: 24px;
-      padding-top: 16px;
-      border-top: 1px solid #374151;
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
       font-size: 12px;
-      color: #9ca3af;
-      line-height: 1.5;
+      color: var(--text-dim);
+      line-height: 1.6;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="brand">FARWAYS VIAGENS</div>
+  <main class="card">
+    <div class="logo-wrapper">
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="FARWAYS VIAGENS">
+        <circle cx="120" cy="120" r="118" fill="#ffffff" />
+        <circle cx="120" cy="120" r="111" fill="none" stroke="#ff6b00" stroke-width="4" />
+        <path d="M55 137 Q122 152 166 72" fill="none" stroke="#ff6b00" stroke-width="5" stroke-linecap="round" />
+        <path d="M174 56 L154 68 L143 64 L139 68 L149 75 L144 85 L149 87 L158 79 L169 86 L173 82 L166 71 Z" fill="#ff6b00" />
+        <text x="118" y="131" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="34" letter-spacing="-0.5">
+          <tspan fill="#1e293b">FAR</tspan><tspan fill="#ff6b00">WAYS</tspan>
+        </text>
+        <text x="205" y="109" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#1e293b">®</text>
+        <line x1="28" y1="154" x2="64" y2="154" stroke="#1e293b" stroke-width="2.5" />
+        <text x="120" y="159" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="4.5" fill="#1e293b">VIAGENS</text>
+        <line x1="176" y1="154" x2="212" y2="154" stroke="#1e293b" stroke-width="2.5" />
+      </svg>
+    </div>
 
-    <div class="langs">
-      <button onclick="setLang('pt')" id="btn-pt">PT</button>
-      <button onclick="setLang('en')" id="btn-en">EN</button>
-      <button onclick="setLang('es')" id="btn-es">ES</button>
-      <button onclick="setLang('fr')" id="btn-fr">FR</button>
-      <button onclick="setLang('de')" id="btn-de">DE</button>
+    <div class="status-badge">
+      <span class="pulse-dot"></span>
+      <span id="badge-text">Transfers Aeroporto de Faro • 24/7</span>
+    </div>
+
+    <div class="langs" role="group" aria-label="Language selector">
+      <button type="button" onclick="setLang('pt')" id="btn-pt">PT</button>
+      <button type="button" onclick="setLang('en')" id="btn-en">EN</button>
+      <button type="button" onclick="setLang('es')" id="btn-es">ES</button>
+      <button type="button" onclick="setLang('fr')" id="btn-fr">FR</button>
+      <button type="button" onclick="setLang('de')" id="btn-de">DE</button>
     </div>
 
     <h1 id="title">Website em Manutenção Temporária</h1>
@@ -132,60 +264,66 @@
 
     <div class="actions">
       <a class="btn btn-whatsapp" href="https://wa.me/351937545000" target="_blank" rel="noopener noreferrer" id="wa-btn">
-        WhatsApp 24/7 — +351 93 754 5000
+        WhatsApp 24/7
       </a>
-      <div>
-        <a class="btn btn-phone" href="tel:+351937545000" style="width: 100%;">
-          📞 +351 93 754 5000
-        </a>
-        <span class="legal-call" id="call-note">(custo de uma chamada para a rede móvel nacional)</span>
-      </div>
+      <a class="btn btn-phone" href="tel:+351937545000">
+        +351 93 754 5000
+      </a>
     </div>
+
+    <span class="legal-call" id="call-note">(custo de uma chamada para a rede móvel nacional)</span>
 
     <a class="email-link" href="mailto:geral@farways.pt">geral@farways.pt</a>
 
-    <div class="footer">
-      ALVES &amp; FRADE, Lda. • NIPC PT505413850<br />
+    <footer class="footer">
+      <strong>ALVES &amp; FRADE, Lda.</strong> • NIPC PT505413850<br />
       RNAVT n.º 8586 • Licença IMT n.º 8400
-    </div>
-  </div>
+    </footer>
+  </main>
 
   <script>
     const copy = {
       pt: {
+        badge: "Transfers Aeroporto de Faro • 24/7",
         title: "Website em Manutenção Temporária",
         desc: "Estamos a realizar uma breve atualização para melhorar a sua experiência de reserva. Voltamos dentro de instantes. Para reservas urgentes ou assistência 24/7, contacte-nos diretamente:",
-        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        wa: "WhatsApp 24/7",
         call: "(custo de uma chamada para a rede móvel nacional)"
       },
       en: {
+        badge: "Faro Airport Transfers • 24/7",
         title: "Temporary Website Maintenance",
         desc: "We are performing a brief update to improve your booking experience. We will be back shortly. For urgent bookings or 24/7 assistance, please contact us directly:",
-        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        wa: "WhatsApp 24/7",
         call: "(cost of a call to the Portuguese national mobile network)"
       },
       es: {
+        badge: "Transfers Aeropuerto de Faro • 24/7",
         title: "Sitio Web en Mantenimiento Temporal",
         desc: "Estamos realizando una breve actualización para mejorar su experiencia de reserva. Volveremos en unos instantes. Para reservas urgentes o asistencia 24/7, contáctenos directamente:",
-        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        wa: "WhatsApp 24/7",
         call: "(coste de una llamada a la red móvil nacional portuguesa)"
       },
       fr: {
+        badge: "Transferts Aéroport de Faro • 24/7",
         title: "Maintenance Temporaire du Site",
         desc: "Nous effectuons une brève mise à jour pour améliorer votre expérience de réservation. Nous serons de retour très bientôt. Pour toute réservation urgente ou assistance 24h/24, contactez-nous directement :",
-        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        wa: "WhatsApp 24/7",
         call: "(coût d'un appel vers le réseau mobile national portugais)"
       },
       de: {
+        badge: "Flughafentransfers Faro • 24/7",
         title: "Vorübergehende Wartungsarbeiten",
         desc: "Wir führen ein kurzes Update durch, um Ihr Buchungserlebnis zu verbessern. Wir sind in Kürze wieder für Sie da. Für dringende Buchungen oder 24/7-Hilfe kontaktieren Sie uns bitte direkt:",
-        wa: "WhatsApp 24/7 — +351 93 754 5000",
+        wa: "WhatsApp 24/7",
         call: "(Kosten eines Anrufs in das portugiesische Mobilfunknetz)"
       }
     };
 
     function setLang(lang) {
       const t = copy[lang] || copy.en;
+      document.documentElement.lang = lang;
+      document.getElementById("badge-text").textContent = t.badge;
       document.getElementById("title").textContent = t.title;
       document.getElementById("desc").textContent = t.desc;
       document.getElementById("wa-btn").textContent = t.wa;
